@@ -29,14 +29,14 @@
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
   let firstLoad = true;
-  onValue(ref(db, 'arch'), (snapshot) => {
+  onValue(ref(db, 'yehami'), (snapshot) => {
     const val = snapshot.val();
     members = val?.members || [];
     records = val?.records || {};
     renderAll();
     if (firstLoad) { firstLoad = false; }
   });
-  window.fbSave = () => set(ref(db, 'arch'), { members, records });
+  window.fbSave = () => set(ref(db, 'yehami'), { members, records });
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
